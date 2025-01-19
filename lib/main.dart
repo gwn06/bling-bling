@@ -3,17 +3,15 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:bling_bling/notification/local_notification.dart';
-import 'package:bling_bling/src/charts_feature/charts_view.dart';
-import 'package:bling_bling/src/core/cubit/water_level_cubit.dart';
 import 'package:bling_bling/src/core/utils/functions.dart';
 import 'package:bling_bling/src/core/utils/sp_helper.dart';
 import 'package:bling_bling/src/core/utils/sp_strings.dart';
+import 'package:bling_bling/src/dashboard/widgets/water_level_card.dart';
 // import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'firebase_options.dart';
 
@@ -36,15 +34,9 @@ void main() async {
   final settingsController = SettingsController(SettingsService());
   await settingsController.loadSettings();
 
-  runApp(BlocProvider(
-    lazy: false,
-    create: (context) {
-      final waterLevelCubit = WaterLevelCubit();
-      waterLevelCubit.waterLevelSubscription();
-      return waterLevelCubit;
-    },
-    child: MyApp(settingsController: settingsController),
-  ));
+  runApp(
+    MyApp(settingsController: settingsController),
+  );
 }
 
 void startBackgroundService() {
@@ -125,9 +117,10 @@ void onStart(ServiceInstance service) async {
   // final firestore = FirebaseFirestore.instance;
 
   DatabaseReference distanceRef =
-      FirebaseDatabase.instance.ref('arduino/distance');
+      FirebaseDatabase.instance.ref('rpi4/user1/distance');
 
   blingNotification({required double distance, required double waterLevel}) {
+    // print("water waterl fldsjfldjs");
     flutterLocalNotificationsPlugin.show(
       notificationId,
       'ALERT! Water level is currently at ${distance.toStringAsFixed(1)} cm (${waterLevel.toStringAsFixed(1)}%)',
@@ -138,9 +131,9 @@ void onStart(ServiceInstance service) async {
           'Bling FOREGROUND SERVICE',
           icon: 'humidity_icon',
           // ongoing: true,
-          importance: Importance.high,
-          priority: Priority.high,
-          // timeoutAfter: 8000,
+          importance: Importance.min,
+          priority: Priority.min,
+          timeoutAfter: 8000,
           // enableVibration: true,
           // playSound: true,
           // silent: false,
@@ -170,7 +163,7 @@ void onStart(ServiceInstance service) async {
     // print("Realtime $data");
     if (event.snapshot.exists) {
       final distance = (event.snapshot.value as num).toDouble();
-      print('Water level: ${distance}');
+      // print('Water level: ${distance}');
 
       await SPHelper.sp.prefs?.reload();
 

@@ -1,4 +1,4 @@
-import 'package:bling_bling/src/charts_feature/charts_view.dart';
+import 'package:bling_bling/src/dashboard/view/dashboard_page.dart';
 import 'package:flutter/material.dart';
 
 import 'core/theme/theme.dart';
@@ -23,7 +23,6 @@ class MyApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: settingsController,
       builder: (BuildContext context, Widget? child) {
-
         return MaterialApp(
           // Providing a restorationScopeId allows the Navigator built by the
           // MaterialApp to restore the navigation stack when a user leaves and
@@ -52,9 +51,9 @@ class MyApp extends StatelessWidget {
                 switch (routeSettings.name) {
                   case SettingsView.routeName:
                     return SettingsView(controller: settingsController);
-                  case ChartsView.routeName:
+                  case DashboardPage.routeName:
                   default:
-                    return const ChartsView();
+                    return const DashboardPage();
                 }
               },
             );

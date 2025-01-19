@@ -1,6 +1,6 @@
 class SPStrings {
   static const headerInfoText = "headerInfoText";
-  static const defaultHeaderInfoText = "⚡#Arduino Project #STEM #ANHS⚡";
+  static const defaultHeaderInfoText = "⚡Dashboard⚡";
   static const switchTankLevel1 = "switchTankLevel1";
   static const switchTankLevel2 = "switchTankLevel2";
   static const tankLevel1 = "tankLevel1";

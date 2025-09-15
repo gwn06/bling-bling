@@ -1,10 +1,16 @@
 import 'package:bling_bling/src/core/utils/functions.dart';
 import 'package:bling_bling/src/core/utils/sp_helper.dart';
 import 'package:bling_bling/src/core/utils/sp_strings.dart';
+import 'package:bling_bling/src/dashboard/cubit/do_cubit.dart';
+import 'package:bling_bling/src/dashboard/cubit/ph_level_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/temperature_level_cubit.dart';
-import 'package:bling_bling/src/dashboard/cubit/water_level_cubit.dart';
+import 'package:bling_bling/src/dashboard/cubit/turbidity_level_cubit.dart';
+import 'package:bling_bling/src/dashboard/cubit/wifi_signal_cubit.dart';
+import 'package:bling_bling/src/dashboard/widgets/do_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/header_card.dart';
+import 'package:bling_bling/src/dashboard/widgets/ph_level_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/temperature_level_card.dart';
+import 'package:bling_bling/src/dashboard/widgets/turbidity_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/water_level_card.dart';
 import 'package:bling_bling/src/settings/settings_view.dart';
 import 'package:flutter/material.dart';
@@ -36,13 +42,35 @@ class _DashboardViewState extends State<DashboardView> {
     super.dispose();
   }
 
+  Color wifiColor(int? state) {
+    if (state == null) return Colors.red;
+    if (state >= 60) return Colors.green;
+    if (state >= 30) return Colors.orange;
+    if (state <= 0) return Colors.grey;
+    return Colors.red;
+  }
+
   @override
   Widget build(BuildContext context) {
+    const cardHeight = 120.0;
+    const cardWidth = 350.0;
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: buildAppBarWidget(context, appbarController),
         actions: [
+          BlocBuilder<WifiSignalCubit, int?>(
+            builder: (context, state) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  Icon(Icons.wifi, color: wifiColor(state)),
+                  const SizedBox(width: 4),
+                  Text(state?.toString() ?? "-"),
+                ],
+              ),
+            ),
+          ),
           IconButton.filled(
             style: ButtonStyle(
               shape: WidgetStatePropertyAll(
@@ -69,16 +97,61 @@ class _DashboardViewState extends State<DashboardView> {
             children: [
               const SizedBox(height: 20),
               const HeaderCard(),
-              const SizedBox(height: 20),
-              BlocBuilder<TemperatureLevelCubit, int?>(
-                  builder: (context, state) =>
-                      TemperatureLevelCard(temperature: state)),
-              const SizedBox(height: 20),
-              BlocConsumer<WaterLevelCubit, double>(
-                  listener: (context, state) {
-                    _displayWarning(context, state);
-                  },
-                  builder: (context, state) => WaterLevelCard(distance: state)),
+              const SizedBox(height: 8),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                child: LayoutBuilder(builder: (context, constraints) {
+                  final isNarrow = constraints.maxWidth < 720;
+                  final children = <Widget>[
+                    SizedBox(
+                      width: cardWidth,
+                      height: cardHeight,
+                      child: BlocBuilder<PHLevelCubit, double?>(
+                          builder: (context, state) =>
+                              PhLevelCard(phLevel: state)),
+                    ),
+                    SizedBox(height: isNarrow ? 8 : 0, width: isNarrow ? 0 : 8),
+                    SizedBox(
+                      width: cardWidth,
+                      height: cardHeight,
+                      child: BlocBuilder<TurbidityLevelCubit, double?>(
+                          builder: (context, state) =>
+                              TurbidityCard(turbidity: state)),
+                    ),
+                  ];
+
+                  return isNarrow
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: children,
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: children,
+                        );
+                }),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: cardWidth,
+                height: cardHeight,
+                child: BlocBuilder<TemperatureLevelCubit, double?>(
+                    builder: (context, state) =>
+                        TemperatureLevelCard(temperature: state)),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: cardWidth,
+                height: cardHeight,
+                child: BlocBuilder<DoCubit, double?>(
+                    builder: (context, state) => DoCard(doLevel: state)),
+              ), 
+              // BlocConsumer<WaterLevelCubit, double>(
+              //     listener: (context, state) {
+              //       _displayWarning(context, state);
+              //     },
+              //     builder: (context, state) => WaterLevelCard(distance: state)),
             ],
           ),
         ),
@@ -167,9 +240,9 @@ class _DashboardViewState extends State<DashboardView> {
             children: <Widget>[
               Icon(Icons.warning,
                   size: 70, color: Theme.of(context).colorScheme.error),
-              Text(
+              const Text(
                 '🌊WATER LEVEL🌊 ',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
                 ),
@@ -248,6 +321,8 @@ class _DashboardViewState extends State<DashboardView> {
                           child: ElevatedButton(
                             onPressed: () {
                               setState(() {
+                                appbarController.text =
+                                    SPStrings.defaultAppBarTitle;
                                 SPHelper.sp.saveString(SPStrings.appBarTitle,
                                     SPStrings.defaultAppBarTitle);
                               });

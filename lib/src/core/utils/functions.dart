@@ -7,7 +7,7 @@ double getTankLevelPercentage(double distance) {
   return ((emptyTank - distance) / (emptyTank - fullTank)) * 100;
 }
 
-double celciusToFarenheight(int? celcius) {
+double celciusToFarenheight(double? celcius) {
   if (celcius == null) return -999;
   return (celcius * (9 / 5)) + 32;
 }

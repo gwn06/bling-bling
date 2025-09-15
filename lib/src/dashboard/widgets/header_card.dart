@@ -74,6 +74,8 @@ class _HeaderCardState extends State<HeaderCard> {
                           child: ElevatedButton(
                             onPressed: () {
                               setState(() {
+                                headerInfoController.text =
+                                    SPStrings.defaultHeaderInfoText;
                                 SPHelper.sp.saveString(SPStrings.headerInfoText,
                                     SPStrings.defaultHeaderInfoText);
                               });

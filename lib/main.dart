@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -21,9 +22,13 @@ import 'src/settings/settings_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) {
 
-  await initializeService();
-  await LocalNotification.init();
+  } else if (defaultTargetPlatform == TargetPlatform.android) {
+    await initializeService();
+    await LocalNotification.init();
+  }
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -40,13 +45,13 @@ void main() async {
 }
 
 void startBackgroundService() {
-  final service = FlutterBackgroundService();
-  service.startService();
+    final service = FlutterBackgroundService();
+    service.startService();
 }
 
 void stopBackgroundService() {
-  final service = FlutterBackgroundService();
-  service.invoke("stop");
+    final service = FlutterBackgroundService();
+    service.invoke("stop");
 }
 
 // this will be used as notification channel id
@@ -306,7 +311,7 @@ void onStart(ServiceInstance service) async {
   service.on("stop").listen((event) {
     waterLevelListen.cancel();
     service.stopSelf();
-    print("background process is now stopped");
+    // print("background process is now stopped");
   });
 
   service.on("start").listen((event) {});

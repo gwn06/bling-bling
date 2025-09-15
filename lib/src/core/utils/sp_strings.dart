@@ -1,6 +1,6 @@
 class SPStrings {
   static const headerInfoText = "headerInfoText";
-  static const defaultHeaderInfoText = "⚡Dashboard⚡";
+  static const defaultHeaderInfoText = "⚡Dashboard⚡ (tap to edit)";
   static const switchTankLevel1 = "switchTankLevel1";
   static const switchTankLevel2 = "switchTankLevel2";
   static const tankLevel1 = "tankLevel1";
@@ -11,5 +11,5 @@ class SPStrings {
   static const waterDistanceFull = "waterDistanceFull";
   static const selectedTheme = "selectedTheme";
   static const appBarTitle = "appBarTitle";
-  static const defaultAppBarTitle = "Bling-Bling";
+  static const defaultAppBarTitle = "SWIM";
 }

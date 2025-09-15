@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class TemperatureLevelCard extends StatelessWidget {
   const TemperatureLevelCard({super.key, required this.temperature});
-  final int? temperature;
+  final double? temperature;
 
   @override
   Widget build(BuildContext context) {
@@ -22,22 +22,31 @@ class TemperatureLevelCard extends StatelessWidget {
             style: TextStyle(fontSize: 22),
           ),
           Text(
-            "${getTemperatureIcon(temperature)} $temperature°C | ${celciusToFarenheight(temperature).toStringAsFixed(1)}°F",
+            "${getTemperatureIcon(temperature)} ${getTemperatureText(temperature)}°C | ${celciusToFarenheight(temperature).toStringAsFixed(1)}°F",
             style: const TextStyle(fontSize: 28),
           ),
         ],
       ),
     );
   }
+  
+  String getTemperatureText(double? temperature) {
+    if (temperature != null && temperature != -999) {
+      return temperature.toStringAsFixed(1);
+    }
+    return "-";
+  }
 
-  String getTemperatureIcon(int? temperature) {
+  String getTemperatureIcon(double? temperature) {
     if (temperature == null) return "-";
     if (temperature <= 0) {
       return "🥶"; // Icon for freezing temperature
     } else if (temperature > 0 && temperature <= 15) {
       return "☃️";
-    } else if (temperature > 15 && temperature <= 30) {
-      return "☀️"; // Icon for average temperature
+    } else if (temperature > 15 && temperature <= 20) {
+      return "🧊";
+    } else if (temperature > 20 && temperature <= 30) {
+      return "☀️";
     } else if (temperature > 30 && temperature <= 40) {
       return "♨️";
     } else {

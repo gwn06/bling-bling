@@ -10,7 +10,7 @@ class PHLevelCubit extends Cubit<double?> {
 
   void pHLevelSubscription() {
     DatabaseReference distanceRef =
-        FirebaseDatabase.instance.ref('piproject/user1/ph');
+        FirebaseDatabase.instance.ref('piproject/user2/ph');
 
     distanceRef.onValue.listen((DatabaseEvent event) {
       if (event.snapshot.exists) {

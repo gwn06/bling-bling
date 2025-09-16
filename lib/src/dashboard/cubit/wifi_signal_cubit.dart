@@ -10,7 +10,7 @@ class WifiSignalCubit extends Cubit<int?> {
 
   void wifiSignalSubscription() {
     DatabaseReference distanceRef =
-        FirebaseDatabase.instance.ref('piproject/user1/wifi');
+        FirebaseDatabase.instance.ref('piproject/user2/wifi');
 
     distanceRef.onValue.listen((DatabaseEvent event) {
       if (event.snapshot.exists) {

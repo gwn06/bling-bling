@@ -1,8 +1,5 @@
-import 'package:bling_bling/src/dashboard/cubit/do_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/ph_level_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/temperature_level_cubit.dart';
-import 'package:bling_bling/src/dashboard/cubit/turbidity_level_cubit.dart';
-import 'package:bling_bling/src/dashboard/cubit/water_level_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/wifi_signal_cubit.dart';
 import 'package:bling_bling/src/dashboard/view/view.dart';
 import 'package:flutter/material.dart';
@@ -25,15 +22,11 @@ class DashboardPage extends StatelessWidget {
       BlocProvider(
         create: (context) => PHLevelCubit()..pHLevelSubscription(),
       ),
-      BlocProvider(
-        create: (context) => TurbidityLevelCubit()..turbiditySubscription(),
-      ),
+
       BlocProvider(
         create: (context) => WifiSignalCubit()..wifiSignalSubscription(),
       ),
-      BlocProvider(
-        create: (context) => DoCubit()..doSubscription(),
-      ),
+
     ], child: const DashboardView());
   }
 }

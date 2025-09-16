@@ -10,7 +10,7 @@ class TemperatureLevelCubit extends Cubit<double?> {
 
   void temperatureLevelSubscription() {
     DatabaseReference distanceRef =
-        FirebaseDatabase.instance.ref('piproject/user1/temperature');
+        FirebaseDatabase.instance.ref('piproject/user2/temperature');
 
     distanceRef.onValue.listen((DatabaseEvent event) {
       if (event.snapshot.exists) {

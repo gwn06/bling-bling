@@ -11,5 +11,5 @@ class SPStrings {
   static const waterDistanceFull = "waterDistanceFull";
   static const selectedTheme = "selectedTheme";
   static const appBarTitle = "appBarTitle";
-  static const defaultAppBarTitle = "SWIM";
+  static const defaultAppBarTitle = "Aqua Sense";
 }

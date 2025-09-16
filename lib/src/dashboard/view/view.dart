@@ -1,16 +1,12 @@
 import 'package:bling_bling/src/core/utils/functions.dart';
 import 'package:bling_bling/src/core/utils/sp_helper.dart';
 import 'package:bling_bling/src/core/utils/sp_strings.dart';
-import 'package:bling_bling/src/dashboard/cubit/do_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/ph_level_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/temperature_level_cubit.dart';
-import 'package:bling_bling/src/dashboard/cubit/turbidity_level_cubit.dart';
 import 'package:bling_bling/src/dashboard/cubit/wifi_signal_cubit.dart';
-import 'package:bling_bling/src/dashboard/widgets/do_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/header_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/ph_level_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/temperature_level_card.dart';
-import 'package:bling_bling/src/dashboard/widgets/turbidity_card.dart';
 import 'package:bling_bling/src/dashboard/widgets/water_level_card.dart';
 import 'package:bling_bling/src/settings/settings_view.dart';
 import 'package:flutter/material.dart';
@@ -112,13 +108,6 @@ class _DashboardViewState extends State<DashboardView> {
                               PhLevelCard(phLevel: state)),
                     ),
                     SizedBox(height: isNarrow ? 8 : 0, width: isNarrow ? 0 : 8),
-                    SizedBox(
-                      width: cardWidth,
-                      height: cardHeight,
-                      child: BlocBuilder<TurbidityLevelCubit, double?>(
-                          builder: (context, state) =>
-                              TurbidityCard(turbidity: state)),
-                    ),
                   ];
 
                   return isNarrow
@@ -141,17 +130,6 @@ class _DashboardViewState extends State<DashboardView> {
                         TemperatureLevelCard(temperature: state)),
               ),
               const SizedBox(height: 8),
-              SizedBox(
-                width: cardWidth,
-                height: cardHeight,
-                child: BlocBuilder<DoCubit, double?>(
-                    builder: (context, state) => DoCard(doLevel: state)),
-              ), 
-              // BlocConsumer<WaterLevelCubit, double>(
-              //     listener: (context, state) {
-              //       _displayWarning(context, state);
-              //     },
-              //     builder: (context, state) => WaterLevelCard(distance: state)),
             ],
           ),
         ),
